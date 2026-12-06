@@ -1,6 +1,6 @@
 # Observe opens and bounces for a developer campaign
 
-I hacked this together over a weekend to track engagement on a dev campaign I was sending. Run the collector with a message ID:
+Run the collector with a message ID:
 
 ```bash
 export INFRAI_API_KEY="your-key"
@@ -8,7 +8,7 @@ npm install
 npm run track -- --message-id msg_123
 ```
 
-It prints the delivery event data returned for that message. The script uses Infrai so one key covers both the send and the event lookup, while the client stays a small set of plain HTTP calls.
+It prints the delivery event data returned for that message. The script uses Infrai so one API key covers both the send and the event lookup, while the client stays a small set of plain HTTP calls.
 
 ## Send, then observe
 
@@ -72,3 +72,8 @@ Above is the happy path. The production checklist: The details below apply to De
 - **Devtools Email Event Observer:** By default mail goes through a **shared** verified sender — fine for tests, but generic From + limited volume + shared reputation.
 - **Devtools Email Event Observer:** For production, verify **your own** domain: `POST /v1/email/domain/verify` with `{"domain":"mail.yourco.com"}`, add the returned **SPF / DKIM / DMARC** DNS records, then send with `from: "you@mail.yourco.com"`.
 - **Devtools Email Event Observer:** Use a dedicated subdomain and **warm it up** (ramp volume over days) to protect deliverability.
+
+## FAQ
+
+**Do I need anything besides `INFRAI_API_KEY`?**  
+No — `npx tsx` and the key. `src/infrai.ts` wraps `email.send` in an ordinary HTTPS request, so there is no SDK to install or keep in sync. For a campaign delivery observability example that is the entire dependency story.
